@@ -3,6 +3,7 @@ import sys
 import typer
 
 cli = typer.Typer()
+os.environ["NUMBA_DISABLE_INTEL_SVML"] = "1"
 
 @cli.command()
 def launch(port: int = typer.Option(8080, "--port", "-p")) -> None:
